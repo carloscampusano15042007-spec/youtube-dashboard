@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #f4f4f4;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>📊 YouTube Dashboard</h1>
+
+    <table>
+
+        <tr>
+            <th>Canal</th>
+            <th>Suscriptores</th>
+            <th>Vistas Totales</th>
+            <th>Engagement</th>
+            <th>Fecha Snapshot</th>
+        </tr>
+
+        {% for canal in canales %}
+
+        <tr>
+            <td>{{ canal.nombre }}</td>
+            <td>{{ "{:,}".format(canal.suscriptores) }}</td>
+            <td>{{ "{:,}".format(canal.vistas) }}</td>
+            <td>{{ canal.engagement }}</td>
+            <td>{{ canal.fecha }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>
